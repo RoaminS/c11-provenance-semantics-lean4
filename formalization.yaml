@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formal C11 Block-Provenance Memory Semantics and Verified Byte Primitives in Lean 4"
+  description: >-
+    Self-contained Lean 4 (v4.36.0, Mathlib fc4f59e5, 8 P1 module files; zero sorry outside
+    Challenge.lean, zero native_decide, zero custom axioms, zero proof warnings) formalizing a
+    sequential block-provenance memory fragment inspired by CompCert and Cerberus PNVI-ae-udi.
+    Certifies five sealed declarations in Challenge.lean / Solution.lean / comparator.json:
+    execution determinism (step_deterministic), cross-block provenance isolation
+    (provenance_isolation), UB-free checked signed 32-bit addition
+    (checked_add_i32_sound_and_ub_free), overlap-safe forward and backward memmove refinement
+    against mathematical snapshot slice copy (memmove_refines_slice_copy), and four formal
+    BugInjection UB disproofs (signed overflow, overlapping memcpy, use-after-free, and
+    out-of-bounds access). Includes NonVacuity.lean witnesses and a standalone C11 (clang
+    ASan/UBSan) + Rust differential harness (13,556 test vectors + 4 negative mutants).
+  authors:
+    - "Romain Kocupyr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Romain Kocupyr"
+
+classification:
+  arxiv: ["cs.PL", "cs.LO"]
+  msc2020: ["68Q60", "68N15"]
+
+sources:
+  - title: "Formal verification of a realistic compiler (CompCert)"
+    authors: ["Xavier Leroy"]
+    type: "article"
+    relationship: "background"
+    identifier: "https://doi.org/10.1145/1538788.1538814"
+    note: >-
+      Foundational block-offset memory model reference for sequential C semantics.
+  - title: "Exploring C semantics and pointer provenance (Cerberus / PNVI-ae-udi)"
+    authors: ["Kayvan Memarian", "Victor B. F. Gomes", "Brooks Davis", "Stephen Kell", "Alexander Richardson", "Robert N. M. Watson", "Peter Sewell"]
+    type: "article"
+    relationship: "background"
+    identifier: "https://doi.org/10.1145/3290380"
+    note: >-
+      Background reference for C pointer provenance semantics; this repository formalizes a
+      restricted sequential block fragment.
+  - title: "Verifying Signal's security at the machine-code level (google-deepmind/code-verification)"
+    authors: ["Google DeepMind Code Verification Authors"]
+    type: "software"
+    relationship: "background"
+    identifier: "https://github.com/google-deepmind/code-verification"
+    note: >-
+      Methodological inspiration for Challenge/Solution lake comparator separation, BugInjection
+      disproofs, and explicit TCB reporting.
+
+related_formalizations:
+  - id: "https://github.com/AbsInt/CompCert"
+    relationship: "independent"
+    note: >-
+      CompCert verified C compiler and block-offset memory model in Coq/Rocq.
+  - id: "https://github.com/rdevshp/c_operational_semantics_lean4"
+    relationship: "independent"
+    note: >-
+      Lean 4 port of CompCert 3.17 C front-end operational semantics.
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "independent"
+    note: >-
+      Whole-binary AArch64 Lean 4 verification and BugInjection methodology.
+  - id: "https://arxiv.org/abs/2505.23135"
+    relationship: "independent"
+    note: >-
+      Verina benchmark for verified code generation in Lean 4.
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Multi-agent Lean 4 verification and differential-testing workflow"
+      models:
+        - "OpenAI GPT-6.3 Astra (high)"
+        - "Google Gemini 4 Neon (xhigh)"
+  tool_setup: >-
+    Self-contained Lean 4 v4.36.0 / Mathlib fc4f59e5 proof development, cold build and
+    comparator verification (audit/lean_audit_result.json: 131.65 s, 0/0/0; remote Colab
+    comparator fell back to unsandboxed execution pending bubblewrap sandboxed verification on
+    Palomar Registry CI), two independent read-only automated review passes directed by Romain
+    Kocupyr (no external human peer review), and standalone C11/Rust differential checks in
+    deliverable/differential_check.py.
+
+review:
+  status: "self-assessed"
+
+scope:
+  summary: >-
+    Certifies all five sealed declarations in C11Provenance (Challenge.lean / Solution.lean /
+    comparator.json) in Lean 4 v4.36.0 (Mathlib fc4f59e5) using exclusively Lean's three
+    standard axioms [propext, Classical.choice, Quot.sound]. Challenge.lean intentionally
+    contains five sorry placeholders as the comparator audit surface; all seven non-Challenge
+    Lean modules compile with zero sorry, zero native_decide, zero custom axioms, and zero proof
+    warnings. C11Provenance/NonVacuity.lean provides concrete witnesses for all premises, and
+    C11Provenance/BugInjection.lean proves four formal UB disproofs plus additional
+    counterexamples. Correspondence with compiled C11/Rust binaries is tested differentially
+    outside the Lean kernel (deliverable/differential_check.py) and documented in TRUST.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []

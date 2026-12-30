@@ -1,0 +1,44 @@
+{
+  "title": "Formal C11 Block-Provenance Memory Semantics and Verified Byte Primitives in Lean 4",
+  "upload_type": "software",
+  "description": "Self-contained Lean 4 (v4.36.0, Mathlib fc4f59e5, 8 P1 module files; zero sorry outside Challenge.lean, zero native_decide, zero custom axioms, zero proof warnings) formalizing a sequential block-provenance memory fragment inspired by CompCert and Cerberus PNVI-ae-udi. Certifies five sealed declarations in Challenge.lean / Solution.lean / comparator.json: execution determinism (step_deterministic), cross-block provenance isolation (provenance_isolation), UB-free checked signed 32-bit addition (checked_add_i32_sound_and_ub_free), overlap-safe forward and backward memmove refinement against mathematical snapshot slice copy (memmove_refines_slice_copy), and four formal BugInjection UB disproofs (signed overflow, overlapping memcpy, use-after-free, and out-of-bounds access). Includes NonVacuity.lean witnesses and a standalone C11 (clang ASan/UBSan) + Rust differential harness (13,556 test vectors + 4 negative mutants).",
+  "creators": [
+    {
+      "name": "Kocupyr, Romain",
+      "orcid": "0009-0004-3798-8232"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "C11 semantics",
+    "pointer provenance",
+    "memory safety",
+    "formal verification",
+    "bug injection",
+    "differential testing"
+  ],
+  "version": "v1.0.0",
+  "related_identifiers": [
+    {
+      "scheme": "doi",
+      "identifier": "10.1145/1538788.1538814",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "doi",
+      "identifier": "10.1145/3290380",
+      "relation": "cites",
+      "resource_type": "publication-article"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/google-deepmind/code-verification",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}

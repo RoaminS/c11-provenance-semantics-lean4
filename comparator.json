@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "C11Provenance.step_deterministic",
+    "C11Provenance.provenance_isolation",
+    "C11Provenance.checked_add_i32_sound_and_ub_free",
+    "C11Provenance.memmove_refines_slice_copy",
+    "C11Provenance.bug_injection_all_four_disproved"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
