@@ -1,5 +1,7 @@
 # Byte moves with allocation identity
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25813928.svg)](https://doi.org/10.5281/zenodo.25813928)
+
 What goes wrong if a five-byte move from offset 0 to offset 2 always runs forward?
 Starting with `10 20 30 40 50 60 70 80`, the loop produces
 `10 20 10 20 10 20 10 80`. A snapshot gives `10 20 10 20 30 40 50 80`.
